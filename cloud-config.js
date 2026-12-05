@@ -2,6 +2,6 @@
 // La clave publishable/anon es apta para frontend SIEMPRE que RLS esté activado.
 // NUNCA pegues aquí la service_role key.
 window.ME_AND_MY_LOVE_CONFIG = {
-  supabaseUrl: 'https://kqmgkoclszqolouqegkv.supabase.co/rest/v1/',
+  supabaseUrl: 'https://kqmgkoclszqolouqegkv.supabase.co',
   supabaseAnonKey: 'sb_publishable_sIDQhR4yN0RrhOxZMncSnQ_QcEUWNPa'
 };
