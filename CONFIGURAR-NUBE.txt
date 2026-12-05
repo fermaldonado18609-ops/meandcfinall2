@@ -1,0 +1,56 @@
+ME & MY LOVE — CONECTAR SUPABASE Y COMPARTIR ENTRE FER + CAMIL
+
+IMPORTANTE
+- Esta versión usa una sola cuenta de Supabase Auth compartida por ambos.
+- Fer y Camil inician sesión con el mismo correo y contraseña.
+- No compartas la contraseña aquí ni en mensajes. Escríbanla directamente en la web.
+- La clave del navegador debe ser la Publishable key (o anon legacy), NUNCA service_role.
+- La sincronización en vivo requiere conexión a internet.
+
+PASO 1 — CREAR PROYECTO
+1. Entrá a https://supabase.com/ y creá una cuenta/proyecto.
+2. Elegí una contraseña fuerte para la base de datos y guardala en un gestor seguro.
+3. Esperá a que termine de crearse el proyecto.
+
+PASO 2 — CREAR TABLAS Y POLÍTICAS
+1. En Supabase abrí SQL Editor > New query.
+2. Abrí el archivo supabase-schema.sql de esta carpeta.
+3. Copiá todo su contenido, pegalo en SQL Editor y ejecutá Run.
+4. Esto crea la tabla compartida, activa RLS y crea el bucket privado para fotos.
+
+PASO 3 — CREAR EL ACCESO COMPARTIDO
+1. En Supabase abrí Authentication > Users > Add user.
+2. Creá un usuario con un correo que ambos puedan usar y una contraseña fuerte.
+3. Si aparece la opción de confirmar correo, confirmalo desde Supabase o desactivá la confirmación para este usuario de prueba.
+4. No hace falta crear dos usuarios: ambos usarán este mismo acceso.
+
+PASO 4 — CONFIGURAR LA PÁGINA
+1. En Supabase abrí Project Settings > API (o Data API / API Keys según la interfaz).
+2. Copiá Project URL.
+3. Copiá la Publishable key (o la anon public legacy).
+4. En la carpeta del proyecto duplicá cloud-config.example.js y llamá a la copia cloud-config.js.
+5. Abrí cloud-config.js y reemplazá PEGAR_PROJECT_URL y PEGAR_PUBLISHABLE_OR_ANON_KEY.
+6. No subas ni compartas la service_role key. No la pongas en ningún archivo del frontend.
+
+PASO 5 — PROBAR
+1. Abrí la web mediante el servidor local o publicala en Vercel.
+2. Iniciá sesión con el correo y contraseña compartidos.
+3. Agregá una canción, una fecha o una carta.
+4. Abrí el mismo enlace en otro navegador/dispositivo e iniciá sesión con el mismo acceso.
+5. Los cambios de datos se sincronizan automáticamente. La página recarga al detectar cambios hechos desde el otro dispositivo.
+
+FOTOS
+Las fotos se suben al bucket privado couple-photos. La base de datos guarda su ruta y la web genera enlaces temporales firmados al iniciar sesión.
+
+VERCEL
+1. Subí la carpeta del proyecto a un repositorio privado de GitHub (incluí cloud-bootstrap.js, app.js, index.html, styles.css y package.json; NO incluyas cloud-config.js si el repositorio es público).
+2. En Vercel importá el repositorio. Framework preset: Other; Build command vacío; Output directory: .
+3. Para un sitio estático, configurá cloud-config.js como archivo de configuración del proyecto y asegurate de que esté disponible al publicar. La opción más segura es configurar sus valores como variables y generar el archivo durante el build; no agregues service_role.
+4. Elegí el dominio disponible en Vercel.
+
+COPIAS DE SEGURIDAD Y DURACIÓN
+La nube no equivale a una garantía de conservación eterna. Activá backups disponibles en tu plan de Supabase y exportá periódicamente la tabla couple_space y el bucket de fotos. Guardá una copia fuera de Supabase.
+
+LIMITACIONES DE ESTA PRIMERA CONEXIÓN
+- Ambos comparten el mismo usuario, así que el historial de autenticación no distingue quién inició sesión; el campo “quién escribe” de cartas/reflexiones sigue siendo elegido dentro de la página.
+- El contenido del sitio se comparte entre cualquiera que tenga esas credenciales. No compartan el enlace junto con la contraseña públicamente.
